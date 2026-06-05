@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthKids – Kesehatan Remaja Digital</title>
+  <meta name="description" content="Platform digital pencegahan obesitas remaja dengan monitoring BMI, konsultasi online, dan edukasi kesehatan." />
+  <meta name="theme-color" content="#0066CC" />
+  <link rel="manifest" href="manifest.json" />
+  <!-- Favicon inline SVG via data URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230066CC'/%3E%3Cpath d='M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+</head>
+<body>
+
+<!-- ===========================
+     LOADING SCREEN
+=========================== -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loading-logo">
+    <div class="loading-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="12" fill="#0066CC"/>
+        <path d="M24 10C16.268 10 10 16.268 10 24s6.268 14 14 14 14-6.268 14-14S31.732 10 24 10z" fill="white" opacity="0.2"/>
+        <path d="M21 16h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/>
+      </svg>
+    </div>
+    <h1>HealthKids</h1>
+    <p>Kesehatan Remaja Digital</p>
+  </div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- ===========================
+     LANDING PAGE
+=========================== -->
+<div id="landingPage" class="page hidden">
+  <!-- Navbar -->
+  <nav class="landing-nav">
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#0066CC"/><path d="M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/></svg>
+      </div>
+      <span>HealthKids</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">Tentang</a>
+      <a href="#features">Fitur</a>
+      <a href="#articles-preview">Artikel</a>
+      <button class="btn-outline" onclick="showPage('loginPage')">Masuk</button>
+      <button class="btn-primary" onclick="showPage('registerPage')">Daftar</button>
+    </div>
+    <button class="nav-toggle" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🏥 Platform Pencegahan Obesitas Remaja</div>
+      <h1>Pencegahan Obesitas<br><span class="gradient-text">Untuk Remaja Sehat</span></h1>
+      <p>Platform digital untuk mencegah obesitas dengan pantauan BMI, pola makan sehat, aktivitas fisik, dan edukasi gaya hidup.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="showPage('registerPage')">Mulai Sekarang <span>→</span></button>
+        <button class="btn-hero-outline" onclick="showPage('loginPage')">Sudah Punya Akun</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>2.4K+</strong><span>Pengguna Aktif</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><strong>98%</strong><span>Tingkat Kepuasan</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><strong>24/7</strong><span>Layanan Online</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-preview">
+        <div class="dp-header">
+          <div class="dp-dots"><span></span><span></span><span></span></div>
+          <span class="dp-title">Dashboard Kesehatan</span>
+        </div>
+        <div class="dp-cards">
+          <div class="dp-card blue"><div class="dp-num">22.4</div><div class="dp-label">BMI Ideal</div></div>
+        </div>
+        <div class="dp-chart">
+          <div class="dp-bar" style="height:60%"></div>
+          <div class="dp-bar" style="height:80%"></div>
+          <div class="dp-bar" style="height:65%"></div>
+          <div class="dp-bar" style="height:90%"></div>
+          <div class="dp-bar" style="height:75%"></div>
+          <div class="dp-bar" style="height:85%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <div class="section-badge">Fitur Pencegahan Obesitas</div>
+      <h2>Stabilisasi Berat Badan Sehat</h2>
+      <p>Fitur untuk membantu remaja membangun kebiasaan sehat dan mencegah obesitas.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="fc-icon blue">📊</div>
+        <h3>Monitoring Kesehatan</h3>
+        <p>Pantau BMI secara berkala dengan grafik perkembangan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon green">💬</div>
+        <h3>Konsultasi Gizi & Aktivitas</h3>
+        <p>Dapatkan rekomendasi pola makan dan latihan yang sesuai untuk mencegah obesitas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon cyan">📅</div>
+        <h3>Rencana Sehat</h3>
+        <p>Buat jadwal menu dan aktivitas harian untuk kebiasaan sehat jangka panjang.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon orange">📚</div>
+        <h3>Artikel Pencegahan Obesitas</h3>
+        <p>Baca konten terpercaya tentang gizi, olahraga, dan gaya hidup sehat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon purple">📋</div>
+        <h3>KMS Digital</h3>
+        <p>Kartu Menuju Sehat digital yang terhubung dengan riwayat kesehatan dan tujuan ideal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon red">🔔</div>
+        <h3>Pengingat Kebiasaan</h3>
+        <p>Dapatkan notifikasi untuk minum air, bergerak, dan makan seimbang setiap hari.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand-icon small">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#0066CC"/><path d="M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/></svg>
+        </div>
+        <span>HealthKids</span>
+      </div>
+      <p id="footerYear">© 2026 HealthKids – Platform Kesehatan Remaja Digital. Kementerian Kesehatan RI.</p>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.5rem">⚕️ Disclaimer: Informasi di platform ini bersifat edukatif dan tidak menggantikan diagnosis atau saran medis profesional. Selalu konsultasikan kondisi kesehatan Anda dengan tenaga medis.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ===========================
+     LOGIN PAGE
+=========================== -->
+<div id="loginPage" class="page hidden">
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="white" opacity="0.2"/><path d="M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/></svg>
+        </div>
+        <h1>HealthKids</h1>
+        <p>Kesehatan Remaja Digital</p>
+      </div>
+      <div class="auth-features">
+        <div class="af-item"><span>✓</span> Monitoring Kesehatan Real-time</div>
+        <div class="af-item"><span>✓</span> Konsultasi Online 24/7</div>
+        <div class="af-item"><span>✓</span> Artikel Edukasi Terpercaya</div>
+        <div class="af-item"><span>✓</span> Booking Pemeriksaan Mudah</div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <button class="back-btn" onclick="showPage('landingPage')">← Kembali</button>
+        <h2>Selamat Datang</h2>
+        <p class="auth-sub">Masuk ke akun HealthKids Anda</p>
+
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="pasien" onclick="setRole('pasien')">Pasien</button>
+          <button class="role-tab" data-role="petugas" onclick="setRole('petugas')">Petugas</button>
+          <button class="role-tab" data-role="admin" onclick="setRole('admin')">Admin</button>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Username / Email</label>
+            <input type="text" id="loginUsername" placeholder="Masukkan username atau email" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-with-icon">
+              <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+              <button type="button" class="eye-btn" onclick="togglePassword('loginPassword')">👁</button>
+            </div>
+          </div>
+          <div id="loginError" class="error-msg hidden"></div>
+          <button type="submit" class="btn-submit">Masuk</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Belum punya akun? <a href="#" onclick="showPage('registerPage')">Daftar Sekarang</a></p>
+        </div>
+
+        <div class="demo-accounts" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     REGISTER PAGE
+=========================== -->
+<div id="registerPage" class="page hidden">
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="white" opacity="0.2"/><path d="M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/></svg>
+        </div>
+        <h1>HealthKids</h1>
+        <p>Daftar Akun Baru</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card wide">
+        <button class="back-btn" onclick="showPage('loginPage')">← Kembali ke Login</button>
+        <h2>Buat Akun Baru</h2>
+        <p class="auth-sub">Daftar sebagai pasien untuk mulai menggunakan HealthKids</p>
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" id="regName" placeholder="Nama lengkap" required />
+            </div>
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="regUsername" placeholder="Username unik" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="regEmail" placeholder="email@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>No. HP</label>
+              <input type="tel" id="regPhone" placeholder="08xxxxxxxxxx" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tanggal Lahir</label>
+              <input type="date" id="regBirth" required />
+            </div>
+            <div class="form-group">
+              <label>Jenis Kelamin</label>
+              <select id="regGender" required>
+                <option value="">Pilih Jenis Kelamin</option>
+                <option value="L">Laki-laki</option>
+                <option value="P">Perempuan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Alamat</label>
+            <input type="text" id="regAddress" placeholder="Alamat lengkap" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required />
+            </div>
+            <div class="form-group">
+              <label>Konfirmasi Password</label>
+              <input type="password" id="regConfirm" placeholder="Ulangi password" required />
+            </div>
+          </div>
+          <div id="registerError" class="error-msg hidden"></div>
+          <button type="submit" class="btn-submit">Daftar Sekarang</button>
+        </form>
+        <div class="auth-footer"><p>Sudah punya akun? <a href="#" onclick="showPage('loginPage')">Masuk</a></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     MAIN APP (Dashboard Shell)
+=========================== -->
+<div id="appShell" class="page hidden">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-icon small">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#0066CC"/><path d="M21 14h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="white"/></svg>
+        </div>
+        <span class="brand-name">HealthKids</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">-</div>
+        <div class="user-role-badge" id="sidebarRole">-</div>
+      </div>
+    </div>
+
+    <!-- Admin Nav -->
+    <nav class="sidebar-nav" id="adminNav" style="display:none">
+      <div class="nav-section-label">UTAMA</div>
+      <a class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-item" onclick="showSection('managePatients')"><span class="nav-icon">👥</span>Data Pasien</a>
+      <a class="nav-item" onclick="showSection('manageStaff')"><span class="nav-icon">👨‍⚕️</span>Data Petugas</a>
+      <div class="nav-section-label">KONTEN</div>
+      <a class="nav-item" onclick="showSection('manageArticles')"><span class="nav-icon">📰</span>Artikel</a>
+      <a class="nav-item" onclick="showSection('manageConsultations')"><span class="nav-icon">💬</span>Konsultasi</a>
+      <div class="nav-section-label">LAPORAN</div>
+      <a class="nav-item" onclick="showSection('reports')"><span class="nav-icon">📋</span>Laporan</a>
+      <a class="nav-item" onclick="showSection('settings')"><span class="nav-icon">⚙️</span>Pengaturan</a>
+    </nav>
+
+    <!-- Petugas Nav -->
+    <nav class="sidebar-nav" id="petugasNav" style="display:none">
+      <div class="nav-section-label">UTAMA</div>
+      <a class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-item" onclick="showSection('healthInput')"><span class="nav-icon">🩺</span>Input Kesehatan</a>
+      <a class="nav-item" onclick="showSection('monitorPatients')"><span class="nav-icon">👥</span>Monitoring Pasien</a>
+      <a class="nav-item" onclick="showSection('medicine')"><span class="nav-icon">💊</span>Resep Obat</a>
+      <div class="nav-section-label">LAYANAN</div>
+      <a class="nav-item" onclick="showSection('petugasConsultations')"><span class="nav-icon">💬</span>Konsultasi</a>
+      <a class="nav-item" onclick="showSection('schedule')"><span class="nav-icon">📅</span>Jadwal</a>
+      <a class="nav-item" onclick="showSection('settings')"><span class="nav-icon">⚙️</span>Profil</a>
+    </nav>
+
+    <!-- Pasien Nav -->
+    <nav class="sidebar-nav" id="pasienNav" style="display:none">
+      <div class="nav-section-label">UTAMA</div>
+      <a class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-item" onclick="showSection('myHealth')"><span class="nav-icon">❤️</span>Data Kesehatan</a>
+      <a class="nav-item" onclick="showSection('kms')"><span class="nav-icon">📋</span>KMS Digital</a>
+      <div class="nav-section-label">LAYANAN</div>
+      <a class="nav-item" onclick="showSection('consultation')"><span class="nav-icon">💬</span>Konsultasi</a>
+      <a class="nav-item" onclick="showSection('booking')"><span class="nav-icon">📅</span>Booking</a>
+      <a class="nav-item" onclick="showSection('medicine')"><span class="nav-icon">💊</span>Obat</a>
+      <a class="nav-item" onclick="showSection('articles')"><span class="nav-icon">📚</span>Artikel</a>
+      <a class="nav-item" onclick="showSection('settings')"><span class="nav-icon">⚙️</span>Profil</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="handleLogout()">
+        <span>🚪</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb">
+          <span id="pageTitle">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <input type="text" placeholder="🔍 Cari pasien, artikel..." id="globalSearch" oninput="handleGlobalSearch(this.value)" autocomplete="off" />
+          <div id="searchResults" class="search-results hidden"></div>
+        </div>
+        <div id="offlineIndicator" class="offline-indicator hidden" title="Mode Offline - Data tersimpan lokal">📡 Offline</div>
+        <div class="notif-btn" onclick="toggleNotif()">
+          🔔
+          <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+        </div>
+        <div class="topbar-user" onclick="showSection('settings')">
+          <div class="tu-avatar" id="topbarAvatar">A</div>
+          <span id="topbarName">-</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notification Dropdown -->
+    <div id="notifDropdown" class="notif-dropdown hidden">
+      <div class="notif-header">Notifikasi <span id="notifCount">3</span></div>
+      <div id="notifList"></div>
+    </div>
+
+    <!-- Content Area -->
+    <main class="content-area" id="contentArea">
+
+      <!-- ===== DASHBOARD SECTION ===== -->
+      <section id="section-dashboard" class="app-section active">
+        <div class="section-title-bar">
+          <h2 id="dashboardWelcome">Selamat Datang!</h2>
+          <p id="dashboardDate"></p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="statsGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-card large">
+            <div class="card-header">
+              <h3>Tren Kesehatan</h3>
+              <select id="chartFilter" onchange="updateMainChart()">
+                <option value="bmi">BMI</option>
+              </select>
+            </div>
+            <canvas id="mainChart" height="120"></canvas>
+          </div>
+          <div class="chart-card small">
+            <div class="card-header"><h3>Status Pasien</h3></div>
+            <canvas id="statusChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-grid">
+          <div class="recent-card">
+            <div class="card-header"><h3>Pemeriksaan Terbaru</h3><a onclick="showSection('myHealth')" class="see-all">Lihat Semua</a></div>
+            <div id="recentChecks" class="recent-list"></div>
+          </div>
+          <div class="recent-card">
+            <div class="card-header"><h3>Jadwal Mendatang</h3><a onclick="showSection('booking')" class="see-all">Lihat Semua</a></div>
+            <div id="upcomingSchedule" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MY HEALTH (Pasien) ===== -->
+      <section id="section-myHealth" class="app-section">
+        <div class="section-title-bar">
+          <h2>Data Kesehatan Saya</h2>
+          <button class="btn-primary" onclick="openModal('healthModal')">+ Tambah Data</button>
+        </div>
+
+        <div class="health-summary-cards" id="healthSummaryCards"></div>
+
+        <div class="body-visual-card">
+          <div class="body-visual" id="bodyVisual">
+            <div class="body-figure"></div>
+          </div>
+          <div class="body-visual-copy">
+            <h3>Visual Kondisi Tubuh</h3>
+            <p id="bodyVisualLabel">Belum ada data pemeriksaan.</p>
+            <p id="bodyVisualDesc">Silakan tambahkan data pemeriksaan untuk melihat visual tubuh sesuai status BMI.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Riwayat Pemeriksaan</h3>
+            <input type="text" placeholder="Cari..." class="table-search" oninput="filterHealthTable(this.value)" />
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="healthTable">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>BB (kg)</th>
+                  <th>TB (cm)</th>
+                  <th>BMI</th>
+                  <th>Status BMI</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="healthTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="chart-card" style="margin-top:1.5rem">
+          <div class="card-header">
+            <h3>Grafik Perkembangan</h3>
+            <select onchange="updateHealthChart(this.value)">
+              <option value="bmi">BMI</option>
+              <option value="weight">Berat Badan</option>
+            </select>
+          </div>
+          <canvas id="healthChart" height="100"></canvas>
+        </div>
+      </section>
+
+      <!-- ===== KMS DIGITAL ===== -->
+      <section id="section-kms" class="app-section">
+        <div class="section-title-bar">
+          <h2>KMS Digital</h2>
+          <span class="badge-info">Kartu Menuju Sehat</span>
+        </div>
+        <div class="kms-card" id="kmsCard"></div>
+      </section>
+
+      <!-- ===== CONSULTATION (Pasien) ===== -->
+      <section id="section-consultation" class="app-section">
+        <div class="section-title-bar">
+          <h2>Konsultasi Online</h2>
+          <button class="btn-primary" onclick="newConsultation()">+ Konsultasi Baru</button>
+        </div>
+        <div class="consultation-layout">
+          <div class="consult-list" id="consultList"></div>
+          <div class="consult-chat" id="consultChat">
+            <div class="chat-empty">
+              <div style="font-size:3rem">💬</div>
+              <p>Pilih konsultasi untuk memulai</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BOOKING ===== -->
+      <section id="section-booking" class="app-section">
+        <div class="section-title-bar">
+          <h2>Booking Pemeriksaan</h2>
+          <button class="btn-primary" onclick="openModal('bookingModal')">+ Buat Jadwal</button>
+        </div>
+        <div class="booking-grid" id="bookingGrid"></div>
+      </section>
+
+      <!-- ===== MEDICINE / PRESCRIPTIONS ===== -->
+      <section id="section-medicine" class="app-section">
+        <div class="section-title-bar">
+          <h2>Resep Obat</h2>
+          <button class="btn-primary" id="addMedicineBtn" onclick="newPrescription()">+ Tambah Resep</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Daftar Resep Obat</h3>
+            <input type="text" placeholder="Cari obat atau pasien..." class="table-search" oninput="filterTable('medicineTable', this.value)"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="medicineTable">
+              <thead><tr>
+                <th>ID</th><th>Pasien</th><th>Tanggal</th><th>Obat</th><th>Dosis</th><th>Frekuensi</th><th>Durasi</th><th>Catatan</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="medicineBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ARTICLES (Pasien) ===== -->
+      <section id="section-articles" class="app-section">
+        <div class="section-title-bar">
+          <h2>Artikel Pencegahan Obesitas</h2>
+        </div>
+        <div class="article-filters">
+          <button class="filter-btn active" onclick="filterArticles('semua', this)">Semua</button>
+          <button class="filter-btn" onclick="filterArticles('gizi', this)">Gizi</button>
+          <button class="filter-btn" onclick="filterArticles('mental', this)">Mental Health</button>
+          <button class="filter-btn" onclick="filterArticles('hidup-sehat', this)">Gaya Hidup</button>
+          <button class="filter-btn" onclick="filterArticles('olahraga', this)">Olahraga</button>
+        </div>
+        <div class="articles-grid" id="articlesGrid"></div>
+      </section>
+
+      <!-- ===== HEALTH INPUT (Petugas) ===== -->
+      <section id="section-healthInput" class="app-section">
+        <div class="section-title-bar">
+          <h2>Input Data Kesehatan Pasien</h2>
+          <button class="btn-primary" onclick="openModal('petugasHealthModal')">+ Input Data</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Data Kesehatan Pasien</h3>
+            <input type="text" placeholder="Cari pasien..." class="table-search" oninput="filterStaffHealthTable(this.value)"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="staffHealthTable">
+              <thead><tr>
+                <th>Pasien</th><th>Tanggal</th><th>BB</th><th>TB</th><th>BMI</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="staffHealthBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MONITOR PATIENTS (Petugas) ===== -->
+      <section id="section-monitorPatients" class="app-section">
+        <div class="section-title-bar"><h2>Monitoring Pasien</h2></div>
+        <div class="table-header" style="margin-bottom:1rem">
+          <input type="text" placeholder="Cari nama pasien..." class="table-search" id="monitorSearch" oninput="filterMonitorPatients(this.value)" style="max-width:320px"/>
+          <span id="monitorCount" style="font-size:0.85rem;color:var(--text-muted);margin-left:1rem"></span>
+        </div>
+        <div class="patients-grid" id="monitorGrid"></div>
+        <div id="monitorPagination" class="pagination-bar"></div>
+      </section>
+
+      <!-- ===== PETUGAS CONSULTATIONS ===== -->
+      <section id="section-petugasConsultations" class="app-section">
+        <div class="section-title-bar"><h2>Manajemen Konsultasi</h2></div>
+        <div class="consultation-layout">
+          <div class="consult-list" id="staffConsultList"></div>
+          <div class="consult-chat" id="staffConsultChat">
+            <div class="chat-empty">
+              <div style="font-size:3rem">💬</div>
+              <p>Pilih konsultasi untuk membalas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SCHEDULE (Petugas) ===== -->
+      <section id="section-schedule" class="app-section">
+        <div class="section-title-bar"><h2>Jadwal Layanan</h2></div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </section>
+
+      <!-- ===== ADMIN: MANAGE PATIENTS ===== -->
+      <section id="section-managePatients" class="app-section">
+        <div class="section-title-bar">
+          <h2>Manajemen Data Pasien</h2>
+          <button class="btn-primary" onclick="openModal('addPatientModal')">+ Tambah Pasien</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Daftar Pasien</h3>
+            <input type="text" placeholder="Cari pasien..." class="table-search" oninput="filterTable('patientsTable', this.value)"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="patientsTable">
+              <thead><tr>
+                <th>ID</th><th>Nama</th><th>Gender</th><th>Tgl Lahir</th>
+                <th>Email</th><th>No. HP</th><th>Status</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="patientsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ADMIN: MANAGE STAFF ===== -->
+      <section id="section-manageStaff" class="app-section">
+        <div class="section-title-bar">
+          <h2>Manajemen Data Petugas</h2>
+          <button class="btn-primary" onclick="openModal('addStaffModal')">+ Tambah Petugas</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Daftar Petugas</h3>
+            <input type="text" placeholder="Cari petugas..." class="table-search" oninput="filterTable('staffTable', this.value)"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="staffTable">
+              <thead><tr>
+                <th>ID</th><th>Nama</th><th>Username</th><th>Email</th><th>Jabatan</th><th>Status</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="staffBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ADMIN: MANAGE ARTICLES ===== -->
+      <section id="section-manageArticles" class="app-section">
+        <div class="section-title-bar">
+          <h2>Manajemen Artikel</h2>
+          <button class="btn-primary" onclick="openModal('articleModal')">+ Tambah Artikel</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Daftar Artikel</h3>
+            <input type="text" placeholder="Cari artikel..." class="table-search" oninput="filterTable('articlesTable', this.value)"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="articlesTable">
+              <thead><tr>
+                <th>Judul</th><th>Kategori</th><th>Penulis</th><th>Tanggal</th><th>Status</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="articlesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ADMIN: MANAGE CONSULTATIONS ===== -->
+      <section id="section-manageConsultations" class="app-section">
+        <div class="section-title-bar"><h2>Manajemen Konsultasi</h2></div>
+        <div class="table-card">
+          <div class="table-header"><h3>Semua Konsultasi</h3></div>
+          <div class="table-wrapper">
+            <table class="data-table" id="consultTable">
+              <thead><tr>
+                <th>ID</th><th>Pasien</th><th>Petugas</th><th>Topik</th><th>Tanggal</th><th>Status</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="consultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REPORTS ===== -->
+      <section id="section-reports" class="app-section">
+        <div class="section-title-bar">
+          <h2>Laporan Kesehatan</h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <select id="reportPeriodFilter" onchange="renderReports()" class="card-header select" style="padding:0.5rem 0.75rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:0.85rem">
+              <option value="all">Semua Waktu</option>
+              <option value="month">Bulan Ini</option>
+              <option value="3month">3 Bulan Terakhir</option>
+              <option value="year">Tahun Ini</option>
+            </select>
+            <button class="btn-primary" onclick="exportReportPDF()" style="background:var(--danger)">&#128196; Export PDF</button>
+            <button class="btn-outline" onclick="exportReport()">&#128194; Export CSV</button>
+          </div>
+        </div>
+        <!-- Summary stats -->
+        <div class="stats-grid" id="reportStats" style="margin-bottom:1.5rem"></div>
+        <div class="reports-grid">
+          <div class="report-card">
+            <h3>Distribusi Status IMT</h3>
+            <canvas id="reportBmiChart" height="200"></canvas>
+          </div>
+          <div class="report-card">
+            <h3>Tren Pemeriksaan Bulanan</h3>
+            <canvas id="reportMonthlyChart" height="200"></canvas>
+          </div>
+          <div class="report-card full">
+            <h3>Detail Data Kesehatan</h3>
+            <div class="table-wrapper">
+              <table class="data-table" id="reportTable">
+                <thead><tr>
+                  <th>Pasien</th><th>Tanggal</th><th>BB (kg)</th><th>TB (cm)</th><th>IMT</th><th>Status</th>
+                </tr></thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section id="section-settings" class="app-section">
+        <div class="section-title-bar"><h2>Pengaturan Akun</h2></div>
+        <div class="settings-layout">
+          <div class="settings-card">
+            <h3>Informasi Profil</h3>
+            <div class="profile-avatar-section">
+              <div class="profile-avatar" id="profileAvatar">A</div>
+              <button type="button" class="btn-outline small" onclick="triggerAvatarUpload()">📷 Ganti Foto</button>
+            </div>
+            <form id="settingsForm" onsubmit="saveSettings(event)">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="settingsName" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="settingsEmail" />
+              </div>
+              <div class="form-group">
+                <label>No. HP</label>
+                <input type="tel" id="settingsPhone" />
+              </div>
+              <div class="form-group">
+                <label>Alamat</label>
+                <input type="text" id="settingsAddress" />
+              </div>
+              <button type="submit" class="btn-primary">Simpan Perubahan</button>
+            </form>
+          </div>
+          <div class="settings-card">
+            <h3>Ubah Password</h3>
+            <form id="passwordForm" onsubmit="changePassword(event)">
+              <div class="form-group">
+                <label>Password Lama</label>
+                <input type="password" id="oldPassword" placeholder="Password saat ini" />
+              </div>
+              <div class="form-group">
+                <label>Password Baru</label>
+                <input type="password" id="newPassword" placeholder="Password baru" />
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi Password Baru</label>
+                <input type="password" id="confirmNewPassword" placeholder="Ulangi password baru" />
+              </div>
+              <div id="pwError" class="error-msg hidden"></div>
+              <button type="submit" class="btn-primary">Ubah Password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===========================
+     MODALS
+=========================== -->
+
+<!-- Health Modal (Pasien) -->
+<div id="healthModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'healthModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="healthModalTitle">Tambah Data Pemeriksaan</h3>
+      <button class="modal-close" onclick="closeModal('healthModal')">✕</button>
+    </div>
+    <form id="healthForm" onsubmit="saveHealthData(event)">
+      <input type="hidden" id="healthEditId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal Pemeriksaan</label>
+          <input type="date" id="hDate" required />
+        </div>
+        <div class="form-group">
+          <label>Berat Badan (kg)</label>
+          <input type="number" id="hWeight" step="0.1" min="1" max="300" placeholder="e.g. 55.5" required oninput="calcBMI()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tinggi Badan (cm)</label>
+          <input type="number" id="hHeight" step="0.1" min="1" max="300" placeholder="e.g. 165" required oninput="calcBMI()" />
+        </div>
+        <div class="form-group">
+          <label>BMI (otomatis)</label>
+          <input type="text" id="hBMI" placeholder="Otomatis dihitung" readonly />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Foto Pemeriksaan (opsional)</label>
+          <input type="file" id="hPhoto" accept="image/*" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status BMI</label>
+          <input type="text" id="hBMIStatus" readonly />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan / Riwayat Kesehatan</label>
+        <textarea id="hNotes" rows="3" placeholder="Catatan tambahan..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('healthModal')">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Health Receipt Modal -->
+<div id="healthReceiptModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'healthReceiptModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3>Struk Pemeriksaan</h3>
+      <button class="modal-close" onclick="closeModal('healthReceiptModal')">✕</button>
+    </div>
+    <div class="modal-content" id="receiptContent" style="padding:1.5rem;"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-outline" onclick="closeModal('healthReceiptModal')">Tutup</button>
+      <button type="button" class="btn-primary" onclick="printReceipt()">Cetak</button>
+    </div>
+  </div>
+</div>
+
+<!-- Medicine Modal -->
+<div id="medicineModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'medicineModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3 id="medicineModalTitle">Tambah Resep Obat</h3>
+      <button class="modal-close" onclick="closeModal('medicineModal')">&#10005;</button>
+    </div>
+    <form id="medicineForm" onsubmit="savePrescription(event)">
+      <input type="hidden" id="medEditId" />
+      <div style="padding:0 1.5rem 0">
+        <div class="form-group">
+          <label>Nama Pasien</label>
+          <select id="medPatientId" required>
+            <option value="">Pilih pasien</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Resep</label>
+          <input type="date" id="medDate" required />
+        </div>
+        <hr style="margin:1rem 0;border-color:var(--border)" />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+          <label style="font-weight:700;font-size:0.85rem;color:var(--text-secondary)">DAFTAR OBAT</label>
+          <button type="button" class="btn-outline" style="padding:0.3rem 0.75rem;font-size:0.8rem" onclick="addMedicineRow()">+ Tambah Obat</button>
+        </div>
+        <div id="medicineRows"></div>
+        <div class="form-group" style="margin-top:1rem">
+          <label>Diagnosa / Catatan Dokter</label>
+          <textarea id="medDiagnosis" rows="3" placeholder="Contoh: Pasien mengalami overweight, perlu pengaturan pola makan..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Instruksi Khusus</label>
+          <input type="text" id="medInstruction" placeholder="Contoh: Minum setelah makan, hindari alkohol" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('medicineModal')">Batal</button>
+        <button type="button" class="btn-outline" onclick="previewReceipt()" style="border-color:var(--accent);color:var(--accent)">Preview Struk</button>
+        <button type="submit" class="btn-primary">Simpan Resep</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt Preview Modal -->
+<div id="receiptPreviewModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'receiptPreviewModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3>Preview Struk Resep</h3>
+      <button class="modal-close" onclick="closeModal('receiptPreviewModal')">&#10005;</button>
+    </div>
+    <div id="receiptPreviewContent" style="padding:0"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-outline" onclick="closeModal('receiptPreviewModal')">Tutup</button>
+      <button type="button" class="btn-primary" onclick="printReceiptModal()">&#128424; Cetak</button>
+    </div>
+  </div>
+</div>
+
+<!-- Patient History Modal -->
+<div id="patientHistoryModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'patientHistoryModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3>Riwayat Pemeriksaan Pasien</h3>
+      <button class="modal-close" onclick="closeModal('patientHistoryModal')">&#10005;</button>
+    </div>
+    <div id="patientHistoryContent" style="max-height:60vh;overflow-y:auto"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn-outline" onclick="closeModal('patientHistoryModal')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'bookingModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Buat Booking Pemeriksaan</h3>
+      <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    </div>
+    <form id="bookingForm" onsubmit="saveBooking(event)">
+      <div class="form-group">
+        <label>Jenis Pemeriksaan</label>
+        <select id="bType" required>
+          <option value="">Pilih Jenis</option>
+          <option value="Pemeriksaan Umum">Pemeriksaan Umum</option>
+          <option value="Pemeriksaan Gizi">Pemeriksaan Gizi</option>
+          <option value="Pemeriksaan Mental">Konseling Mental</option>
+          <option value="Konseling Gaya Hidup">Konseling Gaya Hidup</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="bDate" required />
+        </div>
+        <div class="form-group">
+          <label>Waktu</label>
+          <select id="bTime" required>
+            <option value="">Pilih Waktu</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan</label>
+        <textarea id="bNotes" rows="2" placeholder="Keluhan atau catatan tambahan..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('bookingModal')">Batal</button>
+        <button type="submit" class="btn-primary">Buat Booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Article Modal (Admin) -->
+<div id="articleModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'articleModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3 id="articleModalTitle">Tambah Artikel</h3>
+      <button class="modal-close" onclick="closeModal('articleModal')">✕</button>
+    </div>
+    <form id="articleForm" onsubmit="saveArticle(event)">
+      <input type="hidden" id="articleEditId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Judul Artikel</label>
+          <input type="text" id="articleTitle" placeholder="Judul artikel..." required />
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="articleCategory" required>
+            <option value="">Pilih Kategori</option>
+            <option value="gizi">Gizi</option>
+            <option value="mental">Mental Health</option>
+            <option value="hidup-sehat">Gaya Hidup</option>
+            <option value="olahraga">Olahraga</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ringkasan</label>
+        <textarea id="articleSummary" rows="2" placeholder="Ringkasan singkat artikel..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Isi Artikel</label>
+        <textarea id="articleContent" rows="6" placeholder="Isi lengkap artikel..." required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="articleStatus">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Emoji/Icon Kategori</label>
+          <input type="text" id="articleIcon" placeholder="e.g. 🥗" maxlength="2" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('articleModal')">Batal</button>
+        <button type="submit" class="btn-primary">Simpan Artikel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Article View Modal -->
+<div id="articleViewModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'articleViewModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3 id="viewArticleTitle">-</h3>
+      <button class="modal-close" onclick="closeModal('articleViewModal')">✕</button>
+    </div>
+    <div class="article-view-content">
+      <div class="article-meta" id="viewArticleMeta"></div>
+      <p class="article-summary" id="viewArticleSummary"></p>
+      <hr />
+      <div class="article-body" id="viewArticleBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Staff Modal -->
+<div id="addStaffModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'addStaffModal')">
+  <div class="modal large">
+    <div class="modal-header">
+      <h3 id="staffModalTitle">Daftarkan Akun Petugas Baru</h3>
+      <button class="modal-close" onclick="closeModal('addStaffModal')">&#10005;</button>
+    </div>
+    <form id="staffForm" onsubmit="saveStaff(event)" style="padding:1.5rem">
+      <input type="hidden" id="staffEditId" />
+
+      <div style="background:var(--primary-light);border:1px solid rgba(0,102,204,0.2);border-radius:var(--radius-sm);padding:0.75rem 1rem;margin-bottom:1.25rem;font-size:0.85rem;color:var(--primary)" id="staffFormInfo">
+        &#128274; Akun petugas hanya dapat dibuat oleh Administrator. Isi semua data dengan benar.
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="staffName" placeholder="Nama lengkap petugas" required />
+        </div>
+        <div class="form-group">
+          <label>Username <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="staffUsername" placeholder="Username untuk login" required autocomplete="off" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span style="color:var(--danger)">*</span></label>
+          <input type="email" id="staffEmail" placeholder="email@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>No. HP <span style="color:var(--danger)">*</span></label>
+          <input type="tel" id="staffPhone" placeholder="08xxxxxxxxxx" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jabatan / Spesialisasi <span style="color:var(--danger)">*</span></label>
+          <select id="staffPosition" required>
+            <option value="">Pilih Jabatan</option>
+            <option value="Tenaga Gizi">Tenaga Gizi</option>
+            <option value="Dokter Umum">Dokter Umum</option>
+            <option value="Perawat">Perawat</option>
+            <option value="Bidan">Bidan</option>
+            <option value="Ahli Kesehatan Masyarakat">Ahli Kesehatan Masyarakat</option>
+            <option value="Konselor Gizi">Konselor Gizi</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status Akun</label>
+          <select id="staffStatus">
+            <option value="active">Aktif</option>
+            <option value="inactive">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="margin:1rem 0;border-color:var(--border)" />
+      <div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem">Pengaturan Password</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="staffPasswordLabel">Password <span style="color:var(--danger)">*</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="staffPassword" placeholder="Minimal 8 karakter" autocomplete="new-password" />
+            <button type="button" class="eye-btn" onclick="togglePassword('staffPassword')">&#128065;</button>
+          </div>
+          <small style="color:var(--text-muted)">Minimal 8 karakter. Kosongkan jika tidak ingin mengubah password.</small>
+        </div>
+        <div class="form-group">
+          <label id="staffConfirmLabel">Konfirmasi Password <span style="color:var(--danger)">*</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="staffConfirmPassword" placeholder="Ulangi password" autocomplete="new-password" />
+            <button type="button" class="eye-btn" onclick="togglePassword('staffConfirmPassword')">&#128065;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="staffFormError" class="error-msg hidden" style="margin-bottom:1rem"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('addStaffModal')">Batal</button>
+        <button type="submit" class="btn-primary" id="staffSubmitBtn">&#10003; Simpan Akun Petugas</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add / Edit Patient Modal -->
+<div id="addPatientModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'addPatientModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="patientModalTitle">Tambah Pasien</h3>
+      <button class="modal-close" onclick="closeModal('addPatientModal')">✕</button>
+    </div>
+    <form id="patientForm" onsubmit="savePatient(event)">
+      <input type="hidden" id="patientEditId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="patientName" placeholder="Nama pasien" required />
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="patientUsername" placeholder="Username login" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="patientEmail" placeholder="email@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>No. HP</label>
+          <input type="tel" id="patientPhone" placeholder="08xxxxxxxxxx" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal Lahir</label>
+          <input type="date" id="patientBirthDate" required />
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="patientGender" required>
+            <option value="">Pilih jenis kelamin</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Alamat</label>
+        <input type="text" id="patientAddress" placeholder="Alamat lengkap" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="patientPassword" placeholder="Password login" />
+        <small style="color:#666">Isi hanya jika ingin mengatur atau mengubah password</small>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('addPatientModal')">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Petugas Health Input Modal -->
+<div id="petugasHealthModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'petugasHealthModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="petugasHealthTitle">Input Data Kesehatan Pasien</h3>
+      <button class="modal-close" onclick="closeModal('petugasHealthModal')">✕</button>
+    </div>
+    <form id="petugasHealthForm" onsubmit="savePetugasHealth(event)">
+      <input type="hidden" id="phEditId" />
+      <div class="form-group">
+        <label>Cari / Pilih Pasien</label>
+        <input type="text" id="phPatientSearch" list="patientList" placeholder="Ketik nama pasien..." required autocomplete="off" oninput="syncPatientSelection()" />
+        <datalist id="patientList"></datalist>
+        <input type="hidden" id="phPatient" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="phDate" required />
+        </div>
+        <div class="form-group">
+          <label>Berat Badan (kg)</label>
+          <input type="number" id="phWeight" step="0.1" min="1" max="300" required oninput="calcBMIStaff()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tinggi Badan (cm)</label>
+          <input type="number" id="phHeight" step="0.1" min="1" max="300" required oninput="calcBMIStaff()" />
+        </div>
+        <div class="form-group">
+          <label>BMI (otomatis)</label>
+          <input type="text" id="phBMI" readonly />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status BMI</label>
+          <input type="text" id="phBMIStatus" readonly />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Riwayat / Catatan</label>
+        <textarea id="phNotes" rows="3"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('petugasHealthModal')">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Consultation Modal -->
+<div id="consultModal" class="modal-overlay hidden" onclick="closeModalOutside(event, 'consultModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Konsultasi Baru</h3>
+      <button class="modal-close" onclick="closeModal('consultModal')">✕</button>
+    </div>
+    <form id="consultForm" onsubmit="createConsultation(event)">
+      <div class="form-group">
+        <label>Topik Konsultasi</label>
+        <select id="consultTopic" required>
+          <option value="">Pilih Topik</option>
+          <option value="Gizi & Nutrisi">Gizi & Nutrisi</option>
+          <option value="Aktivitas Fisik">Aktivitas Fisik</option>
+          <option value="Gaya Hidup Sehat">Gaya Hidup Sehat</option>
+          <option value="BMI & Berat Badan">BMI & Berat Badan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tujuan Konsultasi</label>
+        <select id="consultTarget" required>
+          <option value="">Pilih Tujuan</option>
+          <option value="petugas">Petugas</option>
+          <option value="admin">Admin</option>
+          <option value="AI">AI</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pesan Awal</label>
+        <textarea id="consultFirstMsg" rows="4" placeholder="Tulis pertanyaan atau keluhan Anda..." required></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('consultModal')">Batal</button>
+        <button type="submit" class="btn-primary">Kirim Konsultasi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast hidden">
+  <span id="toastIcon">✓</span>
+  <span id="toastMsg">Berhasil!</span>
+</div>
+
+<!-- Confirm Dialog -->
+<div id="confirmDialog" class="modal-overlay hidden">
+  <div class="modal small">
+    <div class="modal-header"><h3>Konfirmasi</h3></div>
+    <div class="confirm-body">
+      <p id="confirmMsg">Apakah Anda yakin?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('confirmDialog')">Batal</button>
+      <button class="btn-danger" id="confirmBtn">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Socket.IO client -->
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="utilities.js"></script>
+<script src="script.js"></script>
+
+<!-- Register Service Worker for PWA -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('Service Worker registered'))
+      .catch(err => console.warn('Service Worker registration failed:', err));
+  }
+</script>
+
+<!-- Register Service Worker for PWA -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js?v=2')
+      .then(reg => {
+        console.log('[HealthKids] Service Worker registered');
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }
+      })
+      .catch(err => console.warn('[HealthKids] Service Worker registration failed:', err));
+  }
+</script>
+</body>
+</html>
